@@ -133,29 +133,47 @@ Responded aquí mismo, en el hueco ✍️ de cada pregunta, basándoos en la lec
 1. ¿Qué comando de consola usarías para ver todas las redes que existen actualmente en tu Docker?
 
    > ✍️ **Respuesta:**
+   docker network ls
 
 2. Explica con tus palabras: ¿Por qué es mucho más cómodo usar una "User-defined bridge" en lugar de la red por defecto?
 
    > ✍️ **Respuesta:**
+   red bridge hace los contenedores conectados al DNS  pueden comunicarse entre sí usando directamente sus nombres (o alias), sin necesidad de averiguar y escribir sus direcciones IP.
 
 3. Si uso el driver `host`, ¿puedo mapear puertos con `-p 8080:80`? ¿Por qué?
 
    > ✍️ **Respuesta:**
+   No, no es posible porque Docker ignora la opción -p y mostrará una advertencia.
 
 4. Investiga: ¿Qué comando usas para ver los detalles de una red (qué contenedores están conectados, sus IPs, etc. Añade la palabra fuenterior a la respuesta.)? 
 
    > ✍️ **Respuesta:**
+   docker network inspect bridge
 
 5. ¿Qué driver usarías en cada caso? Justifícalo en una línea.
-   * a) Un contenedor que convierte vídeos de una carpeta a otra y no necesita red. ✍️ **Respuesta:**
+   * a) Un contenedor que convierte vídeos de una carpeta a otra y no necesita red.
+   *  ✍️ **Respuesta:**
+     none Deshabilita por completo el acceso a la red
+   
    * b) Una web y su base de datos en tu portátil. ✍️ **Respuesta:**
+      bridge Permite comunicar ambos contenedores de forma privada en una misma máquina mediante sus nombres gracias al DNS interno. 
+
    * c) Una herramienta de monitorización que necesita ver todas las interfaces de red del host. ✍️ **Respuesta:**
+        host  Elimina el aislamiento de red para que el contenedor comparta directamente la pila e interfaces de red del equipo anfitrión. 
+
    * d) Un servicio repartido entre tres servidores distintos. ✍️ **Respuesta:**
+        overlay  Crea una red distribuida que conecta contenedores alojados en diferentes máquinas físicas o virtuales 
+
    * e) Un contenedor que tiene que aparecer en la red del instituto con su propia IP, como un PC más. ✍️ **Respuesta:**
+        macvlan  Asigna una dirección MAC propia al contenedor para que aparezca directamente conectado a la red física
 
 6. Mirando el diagrama del apartado 1.1: ¿qué pieza hace de "cable" y cuál de "switch"? Si un contenedor estuviera conectado a dos redes a la vez, ¿cuántas interfaces `eth` crees que tendría?
 
    > ✍️ **Respuesta:**
+   veth
+   docker0
+   eth
+
 
 > 💾 **Haced un commit con vuestras respuestas antes de seguir.**
 > `git add readme.md` → `git commit -m "Parte 2: cuestionario"`
